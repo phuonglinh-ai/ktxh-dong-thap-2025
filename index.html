@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đồng Tháp 2025 - Kinh tế xã hội</title>
+  <meta name="description" content="Báo cáo trực quan hóa tình hình kinh tế - xã hội tỉnh Đồng Tháp năm 2025" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       DESIGN TOKENS
+    ========================================= */
+    :root {
+      /* Lotus Pink (Hoa Sen Đồng Tháp) */
+      --lotus-50:  #fff0f7;
+      --lotus-100: #ffe0ef;
+      --lotus-200: #ffc2de;
+      --lotus-300: #ff94c3;
+      --lotus-400: #ff55a0;
+      --lotus-500: #f72585; /* main lotus */
+      --lotus-600: #e01070;
+      --lotus-700: #b80d59;
+      --lotus-800: #960e4b;
+      --lotus-900: #7c1040;
+
+      /* Indigo (Technical) */
+      --indigo-50:  #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-500: #6366f1;
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --indigo-900: #312e81;
+
+      /* Emerald (Growth/Positive) */
+      --emerald-50:  #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+
+      /* Amber (Warning/Insight) */
+      --amber-50:  #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-500: #f59e0b;
+      --amber-700: #b45309;
+
+      /* Slate palette (neutrals) */
+      --slate-50:  #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --slate-950: #020617;
+    }
+
+    /* =========================================
+       LIGHT THEME
+    ========================================= */
+    [data-theme="light"] {
+      --bg:             #f0f2f8;
+      --bg-alt:         #ffffff;
+      --surface:        rgba(255,255,255,0.82);
+      --surface-solid:  #ffffff;
+      --card-bg:        #ffffff;
+      --card-border:    rgba(99,102,241,0.10);
+      --card-shadow:    0 4px 24px -6px rgba(99,102,241,0.10), 0 1px 3px rgba(0,0,0,0.04);
+      --card-hover-shadow: 0 12px 40px -8px rgba(99,102,241,0.18);
+      --glass-blur:     blur(16px);
+      --glass-border:   rgba(255,255,255,0.55);
+      --glass-shadow:   0 8px 32px rgba(99,102,241,0.08), 0 1px 0 rgba(255,255,255,0.8) inset;
+
+      --text-primary:   #0f172a;
+      --text-secondary: #475569;
+      --text-muted:     #94a3b8;
+      --text-on-dark:   #f8fafc;
+
+      --accent:         var(--lotus-500);
+      --accent-light:   var(--lotus-50);
+      --accent-border:  var(--lotus-200);
+      --primary:        var(--indigo-600);
+      --primary-light:  var(--indigo-50);
+      --primary-border: var(--indigo-100);
+      --success:        var(--emerald-500);
+      --success-light:  var(--emerald-50);
+      --warning-light:  var(--amber-50);
+      --warning-text:   var(--amber-700);
+      --warning-border: var(--amber-500);
+
+      --nav-bg:         rgba(255,255,255,0.85);
+      --nav-border:     rgba(255,255,255,0.6);
+      --nav-link:       #475569;
+      --nav-active-bg:  linear-gradient(135deg, var(--lotus-50), var(--indigo-50));
+      --nav-active-text: var(--indigo-700);
+      --nav-hover-bg:   var(--slate-100);
+
+      --table-head-bg:  var(--slate-50);
+      --table-border:   var(--slate-200);
+      --table-row-alt:  #fafafa;
+
+      --story-bg:       var(--slate-50);
+      --story-border:   var(--indigo-500);
+      --story-text:     var(--slate-700);
+
+      --insight-bg:     var(--amber-50);
+      --insight-border: var(--amber-500);
+      --insight-text:   var(--amber-700);
+
+      --footer-bg:      linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #581c63 100%);
+      --footer-text:    #e2e8f0;
+      --footer-muted:   #94a3b8;
+
+      --toggle-bg:      var(--slate-200);
+      --chart-grid:     rgba(99,102,241,0.08);
+      --chart-tick:     #64748b;
+    }
+
+    /* =========================================
+       DARK THEME
+    ========================================= */
+    [data-theme="dark"] {
+      --bg:             #0b0e1a;
+      --bg-alt:         #111827;
+      --surface:        rgba(17,24,39,0.88);
+      --surface-solid:  #111827;
+      --card-bg:        #141c2e;
+      --card-border:    rgba(147,51,234,0.15);
+      --card-shadow:    0 4px 24px -6px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.3);
+      --card-hover-shadow: 0 12px 40px -8px rgba(99,102,241,0.25);
+      --glass-blur:     blur(20px);
+      --glass-border:   rgba(255,255,255,0.07);
+      --glass-shadow:   0 8px 32px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.05) inset;
+
+      --text-primary:   #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted:     #475569;
+      --text-on-dark:   #f8fafc;
+
+      --accent:         #ff6bab;
+      --accent-light:   rgba(247,37,133,0.12);
+      --accent-border:  rgba(247,37,133,0.3);
+      --primary:        #818cf8;
+      --primary-light:  rgba(99,102,241,0.12);
+      --primary-border: rgba(129,140,248,0.3);
+      --success:        var(--emerald-400);
+      --success-light:  rgba(16,185,129,0.12);
+      --warning-light:  rgba(245,158,11,0.1);
+      --warning-text:   #fbbf24;
+      --warning-border: #f59e0b;
+
+      --nav-bg:         rgba(17,24,39,0.9);
+      --nav-border:     rgba(255,255,255,0.06);
+      --nav-link:       #94a3b8;
+      --nav-active-bg:  linear-gradient(135deg, rgba(247,37,133,0.15), rgba(99,102,241,0.15));
+      --nav-active-text: #a5b4fc;
+      --nav-hover-bg:   rgba(255,255,255,0.05);
+
+      --table-head-bg:  rgba(255,255,255,0.04);
+      --table-border:   rgba(255,255,255,0.07);
+      --table-row-alt:  rgba(255,255,255,0.02);
+
+      --story-bg:       rgba(255,255,255,0.04);
+      --story-border:   var(--primary);
+      --story-text:     #94a3b8;
+
+      --insight-bg:     rgba(245,158,11,0.08);
+      --insight-border: #f59e0b;
+      --insight-text:   #fbbf24;
+
+      --footer-bg:      linear-gradient(135deg, #060a14 0%, #0c0f24 60%, #1a0326 100%);
+      --footer-text:    #94a3b8;
+      --footer-muted:   #475569;
+
+      --toggle-bg:      #1e293b;
+      --chart-grid:     rgba(255,255,255,0.06);
+      --chart-tick:     #64748b;
+    }
+
+    /* =========================================
+       RESET & BASE
+    ========================================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Fira Sans', 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background 0.35s ease, color 0.35s ease;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
+
+    /* =========================================
+       SCROLLBAR HIDE
+    ========================================= */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =========================================
+       GLASS CARD
+    ========================================= */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 1.75rem;
+      box-shadow: var(--glass-shadow);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* =========================================
+       STAT CARD
+    ========================================= */
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--card-border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.35s ease;
+      cursor: default;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-hover-shadow);
+      border-color: var(--accent-border);
+    }
+
+    /* =========================================
+       BADGES
+    ========================================= */
+    .kpi-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 0.25rem 0.8rem;
+      border-radius: 9999px;
+      display: inline-block;
+      transition: background 0.35s, color 0.35s;
+    }
+
+    .badge-growth {
+      background: var(--success-light);
+      color: var(--success);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border: 1px solid rgba(16,185,129,0.25);
+    }
+
+    .badge-lotus {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      padding: 0.25rem 0.8rem;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+
+    /* =========================================
+       TYPOGRAPHY
+    ========================================= */
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--text-primary);
+      transition: color 0.35s;
+    }
+    @media (min-width: 768px) {
+      .section-title { font-size: 2.1rem; }
+    }
+
+    .data-num {
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* =========================================
+       HEADER
+    ========================================= */
+    .site-header {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .header-lotus {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .header-text-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .header-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    @media (min-width: 768px) {
+      .header-title { font-size: 1.75rem; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-source {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       DARK MODE TOGGLE
+    ========================================= */
+    .theme-toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 99px;
+      background: var(--toggle-bg);
+      border: 1.5px solid var(--card-border);
+      cursor: pointer;
+      transition: background 0.3s ease;
+      flex-shrink: 0;
+      outline: none;
+      display: flex;
+      align-items: center;
+      padding: 0 3px;
+    }
+    .theme-toggle:focus-visible {
+      box-shadow: 0 0 0 3px var(--accent);
+    }
+    .theme-toggle-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 2px 8px rgba(247,37,133,0.4);
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+    }
+    [data-theme="dark"] .theme-toggle-thumb {
+      transform: translateX(24px);
+    }
+    [data-theme="light"] .theme-toggle-thumb {
+      transform: translateX(0);
+    }
+    .toggle-icon { line-height: 1; pointer-events: none; }
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+    .nav-wrapper {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      max-width: 1360px;
+      margin: 1rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    .nav-inner {
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--nav-border);
+      border-radius: 9999px;
+      padding: 0.4rem 0.75rem;
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 0 rgba(255,255,255,0.5) inset;
+      transition: background 0.35s, border-color 0.35s;
+    }
+
+    .nav-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      transition: background 0.2s ease, color 0.2s ease;
+      color: var(--nav-link);
+      white-space: nowrap;
+      text-decoration: none;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .nav-link:hover {
+      background: var(--nav-hover-bg);
+      color: var(--text-primary);
+    }
+    .nav-link.active {
+      background: var(--nav-active-bg);
+      color: var(--nav-active-text);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       MAIN & LAYOUT
+    ========================================= */
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    @media (min-width: 768px) {
+      main { gap: 3rem; }
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* =========================================
+       HERO / TỔNG QUAN SECTION
+    ========================================= */
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .hero-tagline::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .hero-heading {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+    @media (min-width: 768px) { .hero-heading { font-size: 2.6rem; } }
+
+    .hero-heading .highlight-lotus {
+      color: var(--accent);
+    }
+    .hero-heading .highlight-indigo {
+      color: var(--primary);
+    }
+
+    .hero-insight {
+      background: var(--insight-bg);
+      border-left: 3px solid var(--insight-border);
+      padding: 1rem 1.25rem;
+      border-radius: 0 1rem 1rem 0;
+      font-size: 0.92rem;
+      color: var(--insight-text);
+      line-height: 1.7;
+      transition: background 0.35s, color 0.35s, border-color 0.35s;
+    }
+
+    /* =========================================
+       CHART PANELS
+    ========================================= */
+    .chart-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      transition: background 0.35s, border-color 0.35s;
+    }
+    .chart-panel h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+    .chart-panel p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .chart-container {
+      position: relative;
+      height: 280px;
+      width: 100%;
+    }
+
+    /* =========================================
+       INSIGHT / STORY ITEMS
+    ========================================= */
+    .story-item {
+      background: var(--story-bg);
+      padding: 1rem 1.25rem;
+      border-radius: 1rem;
+      border-left: 3px solid var(--story-border);
+      font-size: 0.875rem;
+      color: var(--story-text);
+      line-height: 1.7;
+      transition: background 0.35s, color 0.35s, border-color 0.35s;
+      position: relative;
+    }
+    .story-item::before {
+      content: '';
+      position: absolute;
+      left: -3px; top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 40%;
+      background: var(--accent);
+      border-radius: 99px;
+    }
+
+    .stories-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* =========================================
+       DATA TABLE
+    ========================================= */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 1rem;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      box-shadow: var(--card-shadow);
+      transition: background 0.35s, border-color 0.35s;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .data-table th {
+      background: var(--table-head-bg);
+      padding: 0.85rem 1.25rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--table-border);
+      white-space: nowrap;
+      transition: background 0.35s, color 0.35s;
+    }
+    .data-table td {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--table-border);
+      color: var(--text-primary);
+      vertical-align: middle;
+      transition: color 0.35s, border-color 0.35s;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:nth-child(even) td { background: var(--table-row-alt); }
+    .data-table tbody tr { transition: background 0.15s; }
+    .data-table tbody tr:hover td { background: var(--primary-light); }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    .site-footer {
+      background: var(--footer-bg);
+      border-radius: 1.75rem;
+      color: var(--footer-text);
+      padding: 2.5rem 2rem;
+    }
+
+    .footer-grid { display: grid; gap: 2rem; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+    .footer-heading {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 1rem 0 0.75rem;
+      line-height: 1.3;
+    }
+    @media (min-width: 768px) { .footer-heading { font-size: 2rem; } }
+
+    .footer-desc {
+      color: var(--footer-text);
+      line-height: 1.75;
+      font-size: 0.9rem;
+    }
+
+    .roadmap-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      transition: background 0.2s;
+    }
+    .roadmap-card:hover { background: rgba(255,255,255,0.09); }
+    .roadmap-num {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff6bab;
+      margin-bottom: 0.5rem;
+    }
+    .roadmap-text {
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .footer-divider {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.25rem;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--footer-muted);
+    }
+
+    /* =========================================
+       SECTION ENTRANCE ANIMATIONS
+    ========================================= */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .animate-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-in { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* =========================================
+       SECTION HEADER BAR
+    ========================================= */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* =========================================
+       LOTUS ACCENT LINE
+    ========================================= */
+    .section-accent-line {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-accent-line span:first-child {
+      width: 32px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--lotus-500), var(--indigo-500));
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    /* =========================================
+       METRIC HIGHLIGHT (hero stat cards)
+    ========================================= */
+    .metric-value {
+      font-family: 'Fira Code', monospace;
+      font-size: 2.75rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .metric-unit {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-left: 0.25rem;
+    }
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+    .metric-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* =========================================
+       GLOW EFFECT FOR GROWTH METRIC
+    ========================================= */
+    .glow-emerald {
+      color: var(--success);
+      text-shadow: 0 0 20px rgba(16,185,129,0.35);
+    }
+    .glow-lotus {
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(247,37,133,0.35);
+    }
+
+    /* =========================================
+       RESPONSIVE SPACERS
+    ========================================= */
+    .section-body { display: flex; flex-direction: column; gap: 1.5rem; }
+    .section-body .grid-2 { align-items: start; }
+    @media (min-width: 768px) {
+      .section-body { gap: 2rem; }
+    }
+
+    /* =========================================
+       RESPONSIVE HELPERS
+    ========================================= */
+    @media (max-width: 640px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .header-source { display: none; }
+      .hero-heading { font-size: 1.6rem; }
+    }
+
+    /* =========================================
+       PRINT
+    ========================================= */
+    @media print {
+      .nav-wrapper, .theme-toggle { display: none !important; }
+      body { background: white; color: black; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============= HEADER ============= -->
+  <header class="site-header">
+    <div class="glass-card" style="padding: 1.25rem 1.75rem;">
+      <div class="header-inner">
+        <div class="header-logo-area">
+          <div class="header-lotus" aria-hidden="true">
+            <img src="https://upload.wikimedia.org/wikipedia/vi/7/71/Logo_t%E1%BB%89nh_%C4%90%E1%BB%93ng_Th%C3%A1p.svg" alt="Logo Đồng Tháp" style="width: 100%; height: 100%; object-fit: contain;">
+          </div>
+          <div>
+            <div class="header-text-label">Báo cáo trực quan hóa</div>
+            <h1 class="header-title">Tình hình kinh tế - xã hội Đồng Tháp 2025</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="header-source" aria-label="Nguồn dữ liệu">
+            <div>Nguồn: Cục Thống kê tỉnh Đồng Tháp</div>
+            <div style="color: var(--accent);">© LeeVanAI</div>
+          </div>
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Chuyển đổi chế độ sáng/tối"
+            title="Chuyển đổi Dark/Light Mode"
+          >
+            <span class="theme-toggle-thumb">
+              <span class="toggle-icon" id="toggleIcon">☀️</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============= NAVIGATION ============= -->
+  <nav class="nav-wrapper" aria-label="Điều hướng trang">
+    <div class="nav-inner no-scrollbar">
+      <a href="#tong-quan"   class="nav-link active">Tổng quan</a>
+      <a href="#tang-truong" class="nav-link">Tăng trưởng</a>
+      <a href="#tai-chinh"   class="nav-link">Tài chính</a>
+      <a href="#dau-tu"      class="nav-link">Đầu tư &amp; DN</a>
+      <a href="#nong-nghiep" class="nav-link">Nông nghiệp</a>
+      <a href="#cong-nghiep" class="nav-link">Công nghiệp</a>
+      <a href="#thuong-mai"  class="nav-link">Thương mại</a>
+      <a href="#xa-hoi"      class="nav-link">Xã hội</a>
+      <a href="#dinh-huong"  class="nav-link">Định hướng 2026</a>
+    </div>
+  </nav>
+
+  <!-- ============= MAIN CONTENT ============= -->
+  <main>
+
+    <!-- ===== TỔNG QUAN ===== -->
+    <section id="tong-quan" class="glass-card animate-in" style="padding: 2rem 2rem;">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tagline">Bức tranh năm 2025</div>
+          <h2 class="hero-heading">
+            Đồng Tháp tăng trưởng
+            <span class="highlight-indigo">7,38%</span>,
+            công nghiệp &amp; xây dựng
+            <span class="highlight-lotus">bứt tốc</span> mạnh nhất
+          </h2>
+          <div class="hero-insight">
+            📊 Năm 2025, tỉnh Đồng Tháp duy trì đà phục hồi và mở rộng quy mô kinh tế.
+            GRDP theo giá so sánh 2010 đạt <strong>147.216 tỷ đồng</strong>, GRDP theo giá hiện hành đạt <strong>286.053 tỷ đồng</strong>;
+            cơ cấu kinh tế tiếp tục chuyển dịch tích cực.
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="stat-card">
+            <div class="metric-label">GRDP giá hiện hành</div>
+            <div>
+              <span class="metric-value data-num">286.053</span>
+              <span class="metric-unit">tỷ đồng</span>
+            </div>
+            <div class="metric-note">Quy mô kinh tế toàn tỉnh năm 2025</div>
+          </div>
+          <div class="stat-card">
+            <div class="metric-label">Tăng trưởng GRDP</div>
+            <div>
+              <span class="metric-value data-num glow-emerald">+7,38</span>
+              <span class="metric-unit" style="color: var(--success);">%</span>
+            </div>
+            <div class="metric-note">Cao hơn năm 2024 là 0,63 điểm phần trăm</div>
+          </div>
+          <div class="stat-card">
+            <div class="metric-label">GRDP bình quân đầu người</div>
+            <div style="display:flex; align-items:baseline; gap:.5rem; flex-wrap:wrap;">
+              <span class="data-num" style="font-size:1.5rem; font-weight:700; color:var(--text-primary);">84,04 triệu đồng</span>
+              <span style="font-size:0.82rem; color:var(--text-muted); font-family:'Fira Code',monospace;">~3.186 USD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KPI CARDS ROW ===== -->
+    <div class="grid-4 animate-in">
+      <div class="stat-card" style="text-align:center;">
+        <div class="kpi-badge" style="margin-bottom:.75rem;">GRDP (so sánh 2010)</div>
+        <div class="data-num" style="font-size:1.75rem; font-weight:700; color:var(--text-primary);">147.216 tỷ</div>
+        <div class="metric-note" style="text-align:center;">Giá so sánh 2010</div>
+      </div>
+      <div class="stat-card" style="text-align:center;">
+        <div class="kpi-badge" style="margin-bottom:.75rem;">Quy mô kinh tế</div>
+        <div class="data-num" style="font-size:1.75rem; font-weight:700; color:var(--text-primary);">286.053 tỷ</div>
+        <div class="metric-note" style="text-align:center;">GRDP giá hiện hành</div>
+      </div>
+      <div class="stat-card" style="text-align:center;">
+        <div class="kpi-badge" style="margin-bottom:.75rem;">Thu nhập bình quân</div>
+        <div class="data-num" style="font-size:1.75rem; font-weight:700; color:var(--primary);">3.186 USD</div>
+        <div class="metric-note" style="text-align:center;">GRDP/người/năm</div>
+      </div>
+      <div class="stat-card" style="text-align:center;">
+        <div class="badge-lotus" style="margin-bottom:.75rem;">Dân số</div>
+        <div class="data-num" style="font-size:1.75rem; font-weight:700; color:var(--accent);">3,404 triệu</div>
+        <div class="metric-note" style="text-align:center;">Dân số trung bình 2025</div>
+      </div>
+    </div>
+
+    <!-- ===== TĂNG TRƯỞNG ===== -->
+    <section id="tang-truong" class="glass-card animate-in" style="padding: 2rem;">
+      <div class="section-header">
+        <div>
+          <div class="section-accent-line">
+            <span></span>
+            <span class="kpi-badge">Tăng trưởng và cơ cấu kinh tế</span>
+          </div>
+          <h2 class="section-title">Động lực tăng trưởng và chuyển dịch cơ cấu</h2>
+        </div>
+        <div class="badge-growth">📈 GRDP 2025 tăng 7,38%</div>
+      </div>
+
+      <div class="section-body" style="margin-top:1.5rem;">
+        <div class="grid-2">
+          <div class="chart-panel">
+            <h3>Tốc độ tăng theo khu vực</h3>
+            <p>So sánh các khu vực theo cùng đơn vị phần trăm để làm rõ động lực tăng trưởng.</p>
+            <div class="chart-container"><canvas id="growthChart" aria-label="Biểu đồ tăng trưởng theo khu vực"></canvas></div>
+          </div>
+          <div class="chart-panel">
+            <h3>Cơ cấu kinh tế năm 2025</h3>
+            <p>Tỷ trọng các khu vực trong GRDP năm 2025, tổng cộng bằng 100%.</p>
+            <div class="chart-container"><canvas id="structureChart" aria-label="Biểu đồ cơ cấu kinh tế"></canvas></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Bảng tăng trưởng và cơ cấu kinh tế">
+            <thead>
+              <tr>
+                <th>Khu vực</th>
+                <th>Tăng trưởng</th>
+                <th>Đóng góp (điểm %)</th>
+                <th>Tỷ trọng</th>
+              </tr>
+            </thead>
+            <tbody id="growthTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TÀI CHÍNH ===== -->
+    <section id="tai-chinh" class="glass-card animate-in" style="padding: 2rem;">
+      <div class="section-accent-line">
+        <span></span>
+        <span class="kpi-badge">Tài chính - Ngân hàng - Giá cả</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Thu - chi ngân sách tăng, tín dụng ổn định, lạm phát được kiểm soát</h2>
+
+      <div class="section-body">
+        <div class="grid-3" id="financeCards"></div>
+
+        <div class="grid-2">
+          <div class="chart-panel">
+            <h3>Biến động các chỉ báo tài chính (%)</h3>
+            <p>Biểu đồ chỉ dùng các chỉ báo biểu diễn theo tỷ lệ phần trăm thay đổi hoặc mức tăng giá.</p>
+            <div class="chart-container"><canvas id="financeChart" aria-label="Biểu đồ chỉ báo tài chính"></canvas></div>
+          </div>
+          <div class="stories-column" id="financeStories"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ĐẦU TƯ ===== -->
+    <section id="dau-tu" class="glass-card animate-in" style="padding: 2rem;">
+      <div class="section-accent-line">
+        <span></span>
+        <span class="kpi-badge">Đầu tư - Xây dựng - Doanh nghiệp</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Đầu tư toàn xã hội tăng mạnh, môi trường doanh nghiệp khởi sắc</h2>
+
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="chart-panel">
+            <h3>Cơ cấu vốn đầu tư theo thành phần</h3>
+            <p>Chỉ so sánh các cấu phần vốn cùng đơn vị tỷ đồng; số liệu doanh nghiệp được giữ ở bảng và story để tránh trộn đơn vị.</p>
+            <div class="chart-container"><canvas id="investmentChart" aria-label="Biểu đồ cơ cấu vốn đầu tư"></canvas></div>
+          </div>
+          <div class="stories-column" id="investmentStories"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Bảng chỉ tiêu đầu tư">
+            <thead>
+              <tr><th>Chỉ tiêu</th><th>Giá trị</th><th>So cùng kỳ</th><th>Ghi chú</th></tr>
+            </thead>
+            <tbody id="investmentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NÔNG NGHIỆP ===== -->
+    <section id="nong-nghiep" class="glass-card animate-in" style="padding: 2rem;">
+      <div class="section-accent-line">
+        <span></span>
+        <span class="kpi-badge">Nông nghiệp - Lâm nghiệp - Thủy sản</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Sản xuất nông nghiệp ổn định, thủy sản tiếp tục là mũi nhọn</h2>
+
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="chart-panel">
+            <h3>Sản lượng các nhóm nông sản chính</h3>
+            <p>Biểu đồ chỉ dùng các chỉ tiêu cùng đơn vị nghìn tấn; diện tích nuôi thâm canh được giữ ở thẻ KPI riêng.</p>
+            <div class="chart-container"><canvas id="agriChart" aria-label="Biểu đồ sản lượng nông sản"></canvas></div>
+          </div>
+          <div class="stories-column" id="agriStories"></div>
+        </div>
+
+        <div class="grid-3" id="agriCards"></div>
+      </div>
+    </section>
+
+    <!-- ===== CÔNG NGHIỆP ===== -->
+    <section id="cong-nghiep" class="glass-card animate-in" style="padding: 2rem;">
+      <div class="section-accent-line">
+        <span></span>
+        <span class="kpi-badge">Công nghiệp</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">IIP tăng 13,15%, chế biến chế tạo tiếp tục dẫn dắt</h2>
+
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="chart-panel">
+            <h3>Tăng trưởng IIP theo ngành (%)</h3>
+            <p>Biểu đồ ngang giúp nhìn rõ cả nhóm tăng trưởng và nhóm suy giảm.</p>
+            <div class="chart-container"><canvas id="industryChart" aria-label="Biểu đồ IIP theo ngành"></canvas></div>
+          </div>
+          <div class="stories-column" id="industryStories"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== THƯƠNG MẠI ===== -->
+    <section id="thuong-mai" class="glass-card animate-in" style="padding: 2rem;">
+      <div class="section-accent-line">
+        <span></span>
+        <span class="kpi-badge">Thương mại - Dịch vụ - Xuất nhập khẩu</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Tiêu dùng nội địa tăng khá, xuất nhập khẩu tiếp tục giữ quy mô lớn</h2>
+
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="chart-panel">
+            <h3>Bán lẻ hàng hóa và dịch vụ tiêu dùng theo ngành</h3>
+            <p>Biểu đồ chỉ thể hiện các cấu phần doanh thu nội địa cùng đơn vị tỷ đồng; xuất nhập khẩu vẫn được nêu ở các thẻ KPI riêng.</p>
+            <div class="chart-container"><canvas id="tradeChart" aria-label="Biểu đồ bán lẻ thương mại dịch vụ"></canvas></div>
+          </div>
+          <div class="stories-column" id="tradeStories"></div>
+        </div>
+
+        <div class="grid-3" id="tradeCards"></div>
+      </div>
+    </section>
+
+    <!-- ===== XÃ HỘI ===== -->
+    <section id="xa-hoi" class="glass-card animate-in" style="padding: 2rem;">
+      <div class="section-accent-line">
+        <span></span>
+        <span class="kpi-badge">Các vấn đề xã hội</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Dân số ổn định, việc làm cải thiện, giáo dục và y tế duy trì quy mô lớn</h2>
+
+      <div class="section-body">
+        <div class="grid-3" id="socialCards"></div>
+
+        <div class="grid-2">
+          <div class="chart-panel">
+            <h3>Các tỷ lệ xã hội chủ chốt (%)</h3>
+            <p>Biểu đồ chỉ dùng các chỉ tiêu cùng đơn vị phần trăm; các chỉ tiêu đếm tuyệt đối được giữ ở thẻ và phần diễn giải.</p>
+            <div class="chart-container"><canvas id="socialChart" aria-label="Biểu đồ tỷ lệ xã hội"></canvas></div>
+          </div>
+          <div class="stories-column" id="socialStories"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ĐỊNH HƯỚNG 2026 (FOOTER) ===== -->
+    <footer id="dinh-huong" class="site-footer animate-in">
+      <div class="footer-grid">
+        <div>
+          <div class="badge-lotus" style="background:rgba(247,37,133,0.2); border-color:rgba(247,37,133,0.4);">Định hướng 2026</div>
+          <h2 class="footer-heading">Tiếp tục linh hoạt điều hành, thúc đẩy tăng trưởng xanh và nâng chất hạ tầng</h2>
+          <p class="footer-desc">
+            Theo phần giải pháp năm 2026 của báo cáo, tỉnh ưu tiên sắp xếp tổ chức bộ máy, cải cách thủ tục hành chính,
+            phát triển nông nghiệp hiện đại, công nghiệp có lợi thế cạnh tranh, đẩy nhanh đầu tư công,
+            mở rộng thị trường xuất khẩu và tăng cường an sinh xã hội.
+          </p>
+        </div>
+        <div class="grid-2" id="roadmapGrid" style="align-items:start;"></div>
+      </div>
+      <div class="footer-divider">
+        <strong style="color:#fff;">Nguồn dữ liệu:</strong> Báo cáo "Tình hình kinh tế - xã hội tỉnh Đồng Tháp năm 2025".
+        Visualization by LeeVanAI.
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ============= SCRIPTS ============= -->
+  <script>
+    /* ==========================================
+       THEME TOGGLE
+    ========================================== */
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const toggleIcon = document.getElementById('toggleIcon');
+
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      toggleIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
+      localStorage.setItem('dt2025-theme', theme);
+      updateAllCharts();
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Load saved preference or system preference
+    const saved = localStorage.getItem('dt2025-theme');
+    if (saved) {
+      applyTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme('dark');
+    } else {
+      applyTheme('light');
+    }
+
+    /* ==========================================
+       DATA
+    ========================================== */
+    const dashboardData = {
+      growth: {
+        labels: ['Nông, lâm, thủy sản', 'Công nghiệp & xây dựng', 'Dịch vụ', 'Thuế SP trừ trợ cấp'],
+        rates: [5.01, 10.99, 7.26, 5.15],
+        contributions: [1.70, 2.97, 2.41, 0.30],
+        structure: [34.60, 25.48, 34.44, 5.48]
+      },
+      financeCards: [
+        { title: 'Thu NSNN', value: '22.199 tỷ', desc: 'Đạt 107,3% dự toán, tăng 2,6% so cùng kỳ.' },
+        { title: 'Chi NSNN', value: '49.226 tỷ', desc: 'Đạt 112,3% dự toán, tăng 44,3% so cùng kỳ.' },
+        { title: 'CPI bình quân', value: '+2,42%', desc: 'Lạm phát được kiểm soát ở mức thấp.' }
+      ],
+      financeBars: {
+        labels: ['Thu NSNN', 'Chi NSNN', 'Huy động vốn', 'Dư nợ', 'CPI bình quân'],
+        values: [2.6, 44.3, 11.94, 10.0, 2.42]
+      },
+      financeStories: [
+        'Thu ngân sách nhà nước trên địa bàn năm 2025 ước đạt 22.199 tỷ đồng; trong đó thu nội địa đạt 21.318 tỷ đồng.',
+        'Nguồn vốn huy động đến cuối tháng 12/2025 đạt 203.874 tỷ đồng, tăng 11,94%; tổng dư nợ đạt 247.613 tỷ đồng, tăng 10%.',
+        'Tỷ lệ nợ xấu toàn hệ thống ước dưới 3%, trong khi giá vàng bình quân 12 tháng tăng rất mạnh 49,41%.'
+      ],
+      investmentBars: {
+        labels: ['Dân cư & tư nhân', 'Ngân sách NN', 'FDI'],
+        values: [50.707, 28.135, 6.673],
+        growth: [11.2, 18.1, 35.4]
+      },
+      investmentStories: [
+        'Vốn đầu tư toàn xã hội năm 2025 đạt 85.515 tỷ đồng, tăng 15,1% so cùng kỳ.',
+        'Trong các khu công nghiệp, tỉnh thu hút 10 dự án mới trong năm; tỷ lệ lấp đầy đạt 94,4%.',
+        'Có 2.790 doanh nghiệp thành lập mới, tăng 75%; vốn đăng ký đạt 16,2 nghìn tỷ đồng, tăng 68,0%.'
+      ],
+      investmentRows: [
+        { name: 'Vốn đầu tư toàn xã hội', value: '85.515 tỷ đồng', yoy: '+15,1%', note: 'Tổng nguồn vốn thực hiện trong năm' },
+        { name: 'Vốn dân cư và tư nhân', value: '50.707 tỷ đồng', yoy: '+11,2%', note: 'Chiếm tỷ trọng lớn nhất' },
+        { name: 'Vốn FDI', value: '6.673 tỷ đồng', yoy: '+35,4%', note: 'Tăng mạnh nhất trong các thành phần' },
+        { name: 'DN thành lập mới', value: '2.790 DN', yoy: '+75,0%', note: 'Đạt 155% kế hoạch' },
+        { name: 'DN giải thể', value: '470 DN', yoy: '+36,0%', note: 'Áp lực sàng lọc thị trường' }
+      ],
+      agriBars: {
+        labels: ['Lúa', 'Rau các loại', 'Cây ăn quả'],
+        values: [4107.556, 1596.044, 2503.709]
+      },
+      agriCards: [
+        { title: 'Diện tích lúa', value: '611.653 ha', desc: 'Sản lượng 4.107.556 tấn, tăng 0,7%.' },
+        { title: 'Cây ăn quả', value: '134.904 ha', desc: 'Sản lượng 2.503.709 tấn, tăng 6,8%.' },
+        { title: 'Thủy sản thâm canh', value: '7.599 ha', desc: 'Cá tra 3.161 ha, tôm thẻ 4.112 ha.' }
+      ],
+      agriStories: [
+        'Diện tích gieo trồng cây lương thực có hạt đạt 618.765 ha; tổng sản lượng đạt 4.157.113 tấn.',
+        'Cây lâu năm đạt 162.341 ha, trong đó cây ăn quả chiếm 83,1%; tổng sản lượng cây lâu năm đạt 2.949.844 tấn.',
+        'Thủy sản thâm canh giảm nhẹ 1,6%; tuy vậy cá tra vẫn tăng 0,2%, tiếp tục là ngành hàng chủ lực.'
+      ],
+      industryBars: {
+        labels: ['Khai khoáng', 'Chế biến, chế tạo', 'Điện, khí đốt', 'Nước, rác thải'],
+        values: [-41.69, 14.11, 2.73, 6.98]
+      },
+      industryStories: [
+        'Chỉ số sản xuất công nghiệp năm 2025 tăng 13,15%; trong đó chế biến, chế tạo tăng 14,11%.',
+        'Một số ngành tăng rất mạnh: sản xuất trang phục tăng 29,64%; sản xuất kim loại tăng 26,86%.',
+        'Ngành khai khoáng giảm 41,69%; một số nhóm như da giày, dược phẩm còn gặp khó khăn.'
+      ],
+      tradeCombo: {
+        labels: ['Thương nghiệp', 'Lưu trú & ăn uống', 'Du lịch lữ hành', 'Dịch vụ tiêu dùng'],
+        values: [193692, 33090, 402, 22042],
+        growth: [8.6, 14.4, 27.8, 10.1]
+      },
+      tradeCards: [
+        { title: 'Bán lẻ HH&DV', value: '249.227 tỷ', desc: 'Tăng 9,5% so cùng kỳ.' },
+        { title: 'Xuất khẩu', value: '9.276 triệu USD', desc: 'Đạt 100,8% kế hoạch, tăng 2,0%.' },
+        { title: 'Nhập khẩu', value: '4.801 triệu USD', desc: 'Tăng 8,4% so cùng kỳ.' }
+      ],
+      tradeStories: [
+        'Doanh thu bán lẻ hàng hóa và dịch vụ tiêu dùng đạt 249.227 tỷ đồng; thương nghiệp chiếm 193.692 tỷ đồng.',
+        'Doanh thu vận tải, kho bãi và dịch vụ hỗ trợ vận tải đạt 7.704 tỷ đồng, tăng 13,7%.',
+        'Doanh thu bưu chính - viễn thông đạt 6.171 tỷ đồng; thuê bao internet đạt 4.095 nghìn thuê bao.'
+      ],
+      socialCards: [
+        { title: 'Giải quyết việc làm', value: '55.145 người', desc: 'Đạt 110% kế hoạch; lao động đi nước ngoài 2.610 người.' },
+        { title: 'Tỷ lệ thất nghiệp', value: '0,83%', desc: 'Giảm 0,14 điểm phần trăm so với năm trước.' },
+        { title: 'Tốt nghiệp THPT', value: '99,35%', desc: '33.446/33.666 thí sinh đỗ tốt nghiệp.' }
+      ],
+      socialRates: {
+        labels: ['Dân số thành thị', 'Thiếu việc làm', 'Thất nghiệp', 'Tốt nghiệp THPT'],
+        values: [24.0, 3.64, 0.83, 99.35]
+      },
+      socialStories: [
+        'Dân số trung bình năm 2025 là 3.403.776 người; dân số thành thị chiếm 24,0%.',
+        'Toàn tỉnh tổ chức 104 phiên giao dịch việc làm với hơn 20.000 lượt người tham gia; 2.860 lao động được kết nối.',
+        'Ngành y tế ghi nhận 8.054.620 lượt khám bệnh; sốt xuất huyết tăng mạnh lên 7.788 ca.'
+      ],
+      roadmap: [
+        'Tinh gọn bộ máy, cải cách thủ tục hành chính và đẩy mạnh chuyển đổi số',
+        'Phát triển nông nghiệp hiện đại, xanh, tuần hoàn và thích ứng biến đổi khí hậu',
+        'Tập trung các ngành công nghiệp có lợi thế cạnh tranh, công nghiệp hỗ trợ',
+        'Đẩy nhanh đầu tư công, xúc tiến thương mại, mở rộng thị trường xuất khẩu'
+      ]
+    };
+
+    /* ==========================================
+       UTILITIES
+    ========================================== */
+    function formatNumber(value, decimals = 2) {
+      return new Intl.NumberFormat('vi-VN', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function getCSSVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* ==========================================
+       RENDER HELPERS
+    ========================================== */
+    function renderCards(containerId, items) {
+      document.getElementById(containerId).innerHTML = items.map(item => `
+        <div class="stat-card">
+          <div class="kpi-badge" style="margin-bottom:.75rem;">${item.title}</div>
+          <div class="data-num" style="font-size:1.6rem; font-weight:700; color:var(--text-primary);">${item.value}</div>
+          <div class="metric-note" style="margin-top:.4rem;">${item.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderStories(containerId, items) {
+      document.getElementById(containerId).innerHTML = items.map(text => `
+        <div class="story-item">${text}</div>
+      `).join('');
+    }
+
+    // Render all DOM content
+    renderCards('financeCards', dashboardData.financeCards);
+    renderCards('agriCards', dashboardData.agriCards);
+    renderCards('tradeCards', dashboardData.tradeCards);
+    renderCards('socialCards', dashboardData.socialCards);
+
+    renderStories('financeStories', dashboardData.financeStories);
+    renderStories('investmentStories', dashboardData.investmentStories);
+    renderStories('agriStories', dashboardData.agriStories);
+    renderStories('industryStories', dashboardData.industryStories);
+    renderStories('tradeStories', dashboardData.tradeStories);
+    renderStories('socialStories', dashboardData.socialStories);
+
+    document.getElementById('growthTable').innerHTML = dashboardData.growth.labels.map((label, idx) => `
+      <tr>
+        <td class="px-4 py-3">${label}</td>
+        <td class="px-4 py-3" style="font-weight:600; color:var(--success); font-family:'Fira Code',monospace;">${formatNumber(dashboardData.growth.rates[idx])}%</td>
+        <td class="px-4 py-3" style="font-family:'Fira Code',monospace;">${formatNumber(dashboardData.growth.contributions[idx])} điểm %</td>
+        <td class="px-4 py-3" style="font-family:'Fira Code',monospace;">${formatNumber(dashboardData.growth.structure[idx])}%</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('investmentTable').innerHTML = dashboardData.investmentRows.map(row => `
+      <tr>
+        <td>${row.name}</td>
+        <td style="font-weight:600; font-family:'Fira Code',monospace;">${row.value}</td>
+        <td style="font-weight:700; color:var(--success); font-family:'Fira Code',monospace;">${row.yoy}</td>
+        <td style="color:var(--text-secondary); font-size:0.82rem;">${row.note}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('roadmapGrid').innerHTML = dashboardData.roadmap.map((item, idx) => `
+      <div class="roadmap-card">
+        <div class="roadmap-num">TRỌNG TÂM ${idx + 1}</div>
+        <div class="roadmap-text">${item}</div>
+      </div>
+    `).join('');
+
+    /* ==========================================
+       CHART.JS — THEME-AWARE PALETTE
+    ========================================== */
+    function getChartColors() {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      return {
+        grid:   isDark ? 'rgba(255,255,255,0.06)'  : 'rgba(99,102,241,0.08)',
+        tick:   isDark ? '#64748b'                  : '#475569',
+        bg:     isDark ? '#141c2e'                  : '#ffffff',
+        lotus:  isDark ? '#ff6bab'                  : '#f72585',
+        indigo: isDark ? '#818cf8'                  : '#4f46e5',
+        emerald:isDark ? '#34d399'                  : '#10b981',
+        amber:  isDark ? '#fbbf24'                  : '#f59e0b',
+        violet: isDark ? '#c084fc'                  : '#8b5cf6',
+        tooltip_bg:    isDark ? '#1e293b' : '#fff',
+        tooltip_text:  isDark ? '#f1f5f9' : '#0f172a',
+        tooltip_border:isDark ? '#334155' : '#e2e8f0',
+      };
+    }
+
+    Chart.defaults.font.family = "'Fira Sans', 'Fira Code', system-ui, sans-serif";
+    Chart.defaults.font.size   = 11;
+
+    // Custom tooltip plugin
+    const customTooltip = {
+      enabled: true,
+      backgroundColor: (ctx) => getChartColors().tooltip_bg,
+      borderColor:     (ctx) => getChartColors().tooltip_border,
+      borderWidth: 1,
+      titleColor:  (ctx) => getChartColors().tooltip_text,
+      bodyColor:   (ctx) => getChartColors().tooltip_text,
+      padding: 12,
+      cornerRadius: 10,
+      titleFont:   { weight: '700', size: 12 },
+      bodyFont:    { size: 11 },
+      displayColors: true,
+    };
+
+    /* ==========================================
+       CHART INSTANCES
+    ========================================== */
+    let chartInstances = {};
+
+    function buildScales(isDark, opts = {}) {
+      const c = getChartColors();
+      return {
+        x: {
+          grid: { display: opts.xGrid ?? false, color: c.grid },
+          ticks: { color: c.tick, font: { size: 10 } },
+          ...(opts.xTitle ? { title: { display: true, text: opts.xTitle, color: c.tick } } : {})
+        },
+        y: {
+          grid: { color: c.grid },
+          ticks: { color: c.tick, font: { size: 10 } },
+          beginAtZero: opts.beginAtZero ?? true,
+          ...(opts.yTitle ? { title: { display: true, text: opts.yTitle, color: c.tick } } : {})
+        }
+      };
+    }
+
+    function initCharts() {
+      const c = getChartColors();
+
+      // ——— growthChart ———
+      if (chartInstances.growth) chartInstances.growth.destroy();
+      chartInstances.growth = new Chart(document.getElementById('growthChart'), {
+        type: 'bar',
+        data: {
+          labels: dashboardData.growth.labels,
+          datasets: [{
+            label: 'Tăng trưởng (%)',
+            data: dashboardData.growth.rates,
+            backgroundColor: [c.emerald, c.indigo, c.lotus, c.amber],
+            borderRadius: 8,
+            barPercentage: 0.6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: customTooltip },
+          scales: buildScales(true, { yTitle: '%' })
+        }
+      });
+
+      // ——— structureChart (doughnut) ———
+      if (chartInstances.structure) chartInstances.structure.destroy();
+      chartInstances.structure = new Chart(document.getElementById('structureChart'), {
+        type: 'doughnut',
+        data: {
+          labels: dashboardData.growth.labels,
+          datasets: [{
+            data: dashboardData.growth.structure,
+            backgroundColor: [c.emerald, c.indigo, c.lotus, c.amber],
+            borderWidth: 0,
+            hoverOffset: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: getComputedStyle(html).getPropertyValue('--text-secondary').trim() || '#475569',
+                padding: 12,
+                font: { size: 10 }
+              }
+            },
+            tooltip: {
+              ...customTooltip,
+              callbacks: { label: (ctx) => `${ctx.label}: ${formatNumber(ctx.parsed)}%` }
+            }
+          }
+        }
+      });
+
+      // ——— financeChart ———
+      if (chartInstances.finance) chartInstances.finance.destroy();
+      chartInstances.finance = new Chart(document.getElementById('financeChart'), {
+        type: 'bar',
+        data: {
+          labels: dashboardData.financeBars.labels,
+          datasets: [{
+            label: 'Biến động (%)',
+            data: dashboardData.financeBars.values,
+            backgroundColor: [c.indigo, c.lotus, c.emerald, c.amber, c.violet],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: customTooltip },
+          scales: buildScales(true, { yTitle: '%' })
+        }
+      });
+
+      // ——— investmentChart (bar + line) ———
+      if (chartInstances.investment) chartInstances.investment.destroy();
+      chartInstances.investment = new Chart(document.getElementById('investmentChart'), {
+        type: 'bar',
+        data: {
+          labels: dashboardData.investmentBars.labels,
+          datasets: [
+            {
+              label: 'Quy mô (tỷ đồng)',
+              data: dashboardData.investmentBars.values,
+              backgroundColor: c.indigo,
+              borderRadius: 8,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Tăng trưởng (%)',
+              data: dashboardData.investmentBars.growth,
+              type: 'line',
+              borderColor: c.lotus,
+              backgroundColor: 'transparent',
+              tension: 0.3,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointBackgroundColor: c.lotus,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { tooltip: customTooltip },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: c.grid },
+              ticks: { color: c.tick, callback: (v) => formatNumber(v, 0) },
+              title: { display: true, text: 'Tỷ đồng', color: c.tick }
+            },
+            y1: {
+              position: 'right',
+              beginAtZero: true,
+              grid: { drawOnChartArea: false },
+              ticks: { color: c.tick },
+              title: { display: true, text: 'Tăng trưởng %', color: c.tick }
+            },
+            x: { grid: { display: false }, ticks: { color: c.tick } }
+          }
+        }
+      });
+
+      // ——— agriChart ———
+      if (chartInstances.agri) chartInstances.agri.destroy();
+      chartInstances.agri = new Chart(document.getElementById('agriChart'), {
+        type: 'bar',
+        data: {
+          labels: dashboardData.agriBars.labels,
+          datasets: [{
+            label: 'Sản lượng (nghìn tấn)',
+            data: dashboardData.agriBars.values,
+            backgroundColor: [c.emerald, c.lotus, c.amber],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: customTooltip },
+          scales: buildScales(true, { yTitle: 'Nghìn tấn' })
+        }
+      });
+
+      // ——— industryChart (horizontal bar) ———
+      if (chartInstances.industry) chartInstances.industry.destroy();
+      chartInstances.industry = new Chart(document.getElementById('industryChart'), {
+        type: 'bar',
+        data: {
+          labels: dashboardData.industryBars.labels,
+          datasets: [{
+            label: 'Tăng trưởng IIP (%)',
+            data: dashboardData.industryBars.values,
+            backgroundColor: dashboardData.industryBars.values.map(v => v >= 0 ? c.emerald : '#ef4444'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: { legend: { display: false }, tooltip: customTooltip },
+          scales: {
+            x: {
+              beginAtZero: false,
+              grid: { color: c.grid },
+              ticks: { color: c.tick },
+              title: { display: true, text: '%', color: c.tick }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: c.tick }
+            }
+          }
+        }
+      });
+
+      // ——— tradeChart (bar + line) ———
+      if (chartInstances.trade) chartInstances.trade.destroy();
+      chartInstances.trade = new Chart(document.getElementById('tradeChart'), {
+        type: 'bar',
+        data: {
+          labels: dashboardData.tradeCombo.labels,
+          datasets: [
+            {
+              label: 'Doanh thu (tỷ đồng)',
+              data: dashboardData.tradeCombo.values,
+              backgroundColor: c.indigo,
+              borderRadius: 8,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Tăng trưởng (%)',
+              data: dashboardData.tradeCombo.growth,
+              type: 'line',
+              borderColor: c.emerald,
+              backgroundColor: 'transparent',
+              tension: 0.3,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointBackgroundColor: c.emerald,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { tooltip: customTooltip },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: c.grid },
+              ticks: { color: c.tick, callback: (v) => formatNumber(v, 0) },
+              title: { display: true, text: 'Tỷ đồng', color: c.tick }
+            },
+            y1: {
+              position: 'right',
+              beginAtZero: true,
+              grid: { drawOnChartArea: false },
+              ticks: { color: c.tick },
+              title: { display: true, text: 'Tăng trưởng %', color: c.tick }
+            },
+            x: { grid: { display: false }, ticks: { color: c.tick } }
+          }
+        }
+      });
+
+      // ——— socialChart ———
+      if (chartInstances.social) chartInstances.social.destroy();
+      chartInstances.social = new Chart(document.getElementById('socialChart'), {
+        type: 'bar',
+        data: {
+          labels: dashboardData.socialRates.labels,
+          datasets: [{
+            label: 'Tỷ lệ (%)',
+            data: dashboardData.socialRates.values,
+            backgroundColor: [c.indigo, c.lotus, c.amber, c.emerald],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: customTooltip },
+          scales: buildScales(true, { yTitle: '%' })
+        }
+      });
+    }
+
+    // Re-initialize charts on theme change (for color sync)
+    function updateAllCharts() {
+      // slight delay to let CSS vars update first
+      setTimeout(initCharts, 80);
+    }
+
+    // Initial setup
+    initCharts();
+
+    /* ==========================================
+       INTERSECTION OBSERVER — SECTION ANIMATIONS
+    ========================================== */
+    const animatedEls = document.querySelectorAll('.animate-in');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, 80);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.07, rootMargin: '0px 0px -40px 0px' }
+    );
+    animatedEls.forEach(el => observer.observe(el));
+
+    /* ==========================================
+       ACTIVE NAV HIGHLIGHT ON SCROLL
+    ========================================== */
+    const sections  = document.querySelectorAll('section[id], footer[id]');
+    const navLinks  = document.querySelectorAll('.nav-link');
+
+    function updateActiveNav() {
+      let current = '';
+      const scrollPos = window.scrollY + 130;
+      sections.forEach(section => {
+        if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('load', updateActiveNav);
+  </script>
+</body>
+</html>
